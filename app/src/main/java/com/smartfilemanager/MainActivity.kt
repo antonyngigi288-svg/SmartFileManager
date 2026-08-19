@@ -45,7 +45,7 @@ class MainActivity : Activity() {
     private fun buildShell() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(bg) }
         val header = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(18), dp(20), dp(14)) }
-        header.addView(TextView(this).apply { text = "Smart File Manager"; textSize = 27f; setTextColor(text); setTypeface(typeface, Typeface.BOLD) })
+        header.addView(TextView(this).apply { text = "Smart File Manager"; textSize = 27f; setTextColor(this@MainActivity.text); setTypeface(typeface, Typeface.BOLD) })
         status = TextView(this).apply { text = "Private • On-device • Ready"; textSize = 13f; setTextColor(muted); setPadding(0, dp(4), 0, 0) }
         header.addView(status)
         root.addView(header)
@@ -141,7 +141,7 @@ class MainActivity : Activity() {
         val icon = TextView(this).apply { text = if(item.isDirectory) "📁" else when { item.mimeType?.startsWith("image/")==true -> "🖼️"; item.mimeType?.startsWith("video/")==true -> "🎬"; item.mimeType?.startsWith("audio/")==true -> "🎵"; else -> "📄" }; textSize=26f }
         row.addView(icon, LinearLayout.LayoutParams(dp(44), dp(44)))
         val words = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        words.addView(TextView(this).apply { text=item.name; textSize=15f; setTextColor(text); setTypeface(typeface,Typeface.BOLD); maxLines=1 })
+        words.addView(TextView(this).apply { text=item.name; textSize=15f; setTextColor(this@MainActivity.text); setTypeface(typeface,Typeface.BOLD); maxLines=1 })
         words.addView(TextView(this).apply { text=if(item.isDirectory) "Folder" else Formatters.bytes(item.size); textSize=12f; setTextColor(muted) })
         row.addView(words, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT,1f))
         row.setOnClickListener { if (!item.isDirectory) ops.share(item.uri,item.mimeType) else Toast.makeText(this,"Folder navigation is planned for v2; choose it as the root for now.",Toast.LENGTH_SHORT).show() }
@@ -167,10 +167,10 @@ class MainActivity : Activity() {
         }.show()
     }
 
-    private fun clear(title: String, subtitle: String) { content.removeAllViews(); content.addView(TextView(this).apply { text=title; textSize=22f; setTypeface(typeface,Typeface.BOLD); setTextColor(text) }); content.addView(TextView(this).apply { text=subtitle; textSize=13f; setTextColor(muted); setPadding(0,dp(4),0,dp(16)) }) }
+    private fun clear(title: String, subtitle: String) { content.removeAllViews(); content.addView(TextView(this).apply { text=title; textSize=22f; setTypeface(typeface,Typeface.BOLD); setTextColor(this@MainActivity.text) }); content.addView(TextView(this).apply { text=subtitle; textSize=13f; setTextColor(muted); setPadding(0,dp(4),0,dp(16)) }) }
     private fun addCard(title: String, message: String, action: String?=null, onClick:(()->Unit)?=null) {
         val box=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(18),dp(16),dp(18),dp(16)); background=rounded(Color.WHITE,20f) }
-        box.addView(TextView(this).apply { text=title; textSize=17f; setTextColor(text); setTypeface(typeface,Typeface.BOLD) })
+        box.addView(TextView(this).apply { text=title; textSize=17f; setTextColor(this@MainActivity.text); setTypeface(typeface,Typeface.BOLD) })
         box.addView(TextView(this).apply { text=message; textSize=13f; setTextColor(muted); setPadding(0,dp(6),0,if(action==null) 0 else dp(12)) })
         if(action!=null && onClick!=null) box.addView(button(action){onClick()})
         content.addView(box,LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin=dp(12) })
